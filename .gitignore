@@ -1,0 +1,49 @@
+# .gitignore for DocketVoice SOTA
+
+# Environment variables
+
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Generated documents
+generated_documents/*.pdf
+uploaded_documents/*
+
+# Keep directories but ignore contents
+!generated_documents/.gitkeep
+!uploaded_documents/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+.env

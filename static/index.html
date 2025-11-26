@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocketVoice</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafaf9;
+            color: #292524;
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header - Zen simplicity */
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: #292524;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 0.875rem;
+            font-weight: 200;
+            color: #78716c;
+            letter-spacing: 0.05em;
+        }
+
+        /* Sections - Minimal dividers */
+        .section {
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #e7e5e4;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 0.688rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #a8a29e;
+            margin-bottom: 2rem;
+        }
+
+        /* Voice Controls - Simple buttons */
+        .voice-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: 1px solid #e7e5e4;
+            background: #ffffff;
+            color: #292524;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.813rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.05em;
+        }
+
+        .btn:hover:not(:disabled) {
+            border-color: #292524;
+            transform: translateY(-2px);
+        }
+
+        .btn-active {
+            background: #292524;
+            color: #fafaf9;
+            border-color: #292524;
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .status-text {
+            font-size: 0.75rem;
+            color: #78716c;
+            font-weight: 200;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* Conversation - Clean transcript */
+        .conversation {
+            margin-top: 3rem;
+        }
+
+        .message {
+            margin-bottom: 2.5rem;
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-from {
+            font-size: 0.688rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #a8a29e;
+            margin-bottom: 0.75rem;
+        }
+
+        .message-text {
+            font-size: 0.938rem;
+            line-height: 1.8;
+            color: #292524;
+            font-weight: 300;
+        }
+
+        .message-assistant .message-text {
+            padding-left: 1rem;
+            border-left: 1px solid #292524;
+        }
+
+        .message-user .message-text {
+            padding-left: 1rem;
+            border-left: 1px solid #d6d3d1;
+        }
+
+        .message-system .message-from {
+            color: #78716c;
+        }
+
+        .message-system .message-text {
+            color: #78716c;
+            font-size: 0.813rem;
+        }
+
+        /* Progress - Minimal circle */
+        .progress-area {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            border: 1px solid #e7e5e4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-number {
+            font-size: 2rem;
+            font-weight: 200;
+            color: #292524;
+            letter-spacing: -0.02em;
+        }
+
+        /* Forms - Simple list */
+        .forms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f5f5f4;
+        }
+
+        .form-item:last-child {
+            border-bottom: none;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 300;
+            color: #292524;
+        }
+
+        .form-status {
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: #a8a29e;
+        }
+
+        .form-status.done {
+            color: #292524;
+        }
+
+        /* Upload - Minimal dropzone */
+        .upload-zone {
+            border: 1px dashed #d6d3d1;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 2rem;
+        }
+
+        .upload-zone:hover {
+            border-color: #a8a29e;
+        }
+
+        .upload-text {
+            font-size: 0.875rem;
+            font-weight: 300;
+            color: #78716c;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            font-weight: 200;
+        }
+
+        .uploaded-files {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .uploaded-file {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #ffffff;
+            border: 1px solid #f5f5f4;
+        }
+
+        .file-name {
+            font-size: 0.813rem;
+            font-weight: 300;
+            color: #292524;
+        }
+
+        .file-state {
+            font-size: 0.75rem;
+            color: #78716c;
+            font-weight: 200;
+        }
+
+        /* Documents - Clean links */
+        .documents-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .document-link {
+            display: block;
+            padding: 1rem;
+            background: #ffffff;
+            border: 1px solid #f5f5f4;
+            text-decoration: none;
+            color: #292524;
+            font-size: 0.813rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .document-link:hover {
+            border-color: #e7e5e4;
+            transform: translateX(4px);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 6rem;
+            text-align: center;
+            font-size: 0.688rem;
+            font-weight: 200;
+            color: #a8a29e;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>DocketVoice</h1>
+            <p class="tagline">Speak naturally. We'll handle the forms.</p>
+        </header>
+
+        <!-- Voice Section -->
+        <div class="section">
+            <div class="section-title">Begin</div>
+            <div class="voice-actions">
+                <button id="connectBtn" class="btn">Start</button>
+                <button id="pauseBtn" class="btn" disabled>Pause</button>
+                <button id="endBtn" class="btn" disabled>Finish</button>
+            </div>
+            <div id="statusText" class="status-text">Ready when you are</div>
+        </div>
+
+        <!-- Conversation Section -->
+        <div class="section">
+            <div class="section-title">Conversation</div>
+            <div id="conversation" class="conversation">
+                <div class="message message-system">
+                    <div class="message-from">System</div>
+                    <div class="message-text">Press Start to begin your consultation.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="section">
+            <div class="section-title">Your Progress</div>
+            <div class="progress-area">
+                <div class="progress-ring">
+                    <div class="progress-number" id="progressNumber">0%</div>
+                </div>
+            </div>
+            <div class="forms-list" id="formsList">
+                <div class="form-item">
+                    <span class="form-label">Petition</span>
+                    <span class="form-status">0%</span>
+                </div>
+                <div class="form-item">
+                    <span class="form-label">Assets & Debts</span>
+                    <span class="form-status">0%</span>
+                </div>
+                <div class="form-item">
+                    <span class="form-label">Financial History</span>
+                    <span class="form-status">0%</span>
+                </div>
+                <div class="form-item">
+                    <span class="form-label">Income Statement</span>
+                    <span class="form-status">0%</span>
+                </div>
+                <div class="form-item">
+                    <span class="form-label">Payment Plan</span>
+                    <span class="form-status">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="section">
+            <div class="section-title">Documents</div>
+            <div class="upload-zone" id="uploadZone">
+                <p class="upload-text">Add your documents</p>
+                <p class="upload-hint">Pay stubs · Bank statements · Tax returns</p>
+            </div>
+            <input type="file" id="fileInput" style="display: none;" accept=".pdf,.png,.jpg,.jpeg,.tiff" multiple>
+            <div class="uploaded-files" id="uploadedFiles"></div>
+        </div>
+
+        <!-- Generated Documents Section -->
+        <div class="section" id="documentsSection" style="display: none;">
+            <div class="section-title">Ready to Download</div>
+            <div class="documents-list" id="documentsList"></div>
+        </div>
+
+        <footer>Powered by SOTA</footer>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+
+</html>
